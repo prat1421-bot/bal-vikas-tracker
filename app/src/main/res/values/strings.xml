@@ -1,0 +1,195 @@
+<resources>
+    <string name="app_name">Bal Vikas - Track Child\'s Growth 0 to 19</string>
+    <string name="header_title">Bal Vikas - Track Child\'s Growth 0 to 19</string>
+    <string name="header_subtitle">WHO Nutritional/Growth Standards</string>
+    <string name="assessment_details">Assessment Details</string>
+    <string name="child_name">Child\'s Name</string>
+    <string name="child_name_hint">Enter child\'s full name</string>
+    <string name="unit_metric">Metric (cm, kg)</string>
+    <string name="unit_imperial">Imperial (ft, lb)</string>
+    <string name="feet">ft</string>
+    <string name="inches">in</string>
+    <string name="pounds">lb</string>
+    <string name="height_ft">Height (ft)</string>
+    <string name="height_in">in</string>
+    <string name="weight_lb">Weight (lb)</string>
+    <string name="girl">Girl</string>
+    <string name="boy">Boy</string>
+    <string name="dob">Date of Birth</string>
+    <string name="dob_hint">Set child\'s birth date</string>
+    <string name="doa_label">Date of Anthropometry (Optional)</string>
+    <string name="doa_hint">Defaults to today if empty</string>
+    <string name="day">Day</string>
+    <string name="month">Month</string>
+    <string name="year">Year</string>
+    <string name="years">Years</string>
+    <string name="months">Months</string>
+    <string name="weeks">Weeks</string>
+    <string name="age_manual_hint">Enter if DOB is unknown</string>
+    <string name="height_label">Height</string>
+    <string name="height_hint">Stand straight against wall</string>
+    <string name="cm">cm</string>
+    <string name="weight_label">Weight</string>
+    <string name="weight_hint">Use light clothing</string>
+    <string name="kg">kg</string>
+    <string name="muac_label">MUAC</string>
+    <string name="muac_hint">Arm circumference (6 to 60m)</string>
+    <string name="hc_label">Head Circ.</string>
+    <string name="hc_hint">Around widest part of head</string>
+    <string name="btn_analyze">Analyze Growth</string>
+    <string name="btn_analyze_tooltip">Calculate Z-scores and status</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_reset_tooltip">Clear all data for new entry</string>
+    <string name="btn_dashboard">Growth History</string>
+    <string name="btn_dashboard_tooltip">See full growth history</string>
+    <string name="age_result_format">Calculated Age: %d years, %d months (%d months total)</string>
+    <string name="fav_child_label">TRACKING: %s</string>
+    <string name="history_title">Growth History</string>
+    <string name="medical_alert_title">Pediatric Consultation Advised</string>
+    <string name="medical_alert_message">One or more of your child\'s growth parameters fall within the Moderate or Severe range. Please consult your pediatrician for a comprehensive evaluation and professional guidance.</string>
+    <string name="btn_ok">OK, Understood</string>
+    <string name="toggle_dark_mode">Toggle Dark Mode</string>
+    <string name="onboarding_title">Welcome to Bal Vikas - 0 to 19 years age Child Growth Tracker</string>
+    <string name="user_role_prompt">Please select your profile type:</string>
+    <string name="role_hc_professional">Healthcare Professional</string>
+    <string name="role_parent">Parent / Caregiver</string>
+    <string name="parent_account_title">Create Child Profile</string>
+    <string name="parent_account_desc">We will help you track your child\'s growth trends weekly.</string>
+    <string name="parent_setup_finish">Profile Created! You can now start logging weekly measurements.</string>
+    <string name="role_hc_desc">Quick clinical assessments</string>
+    <string name="role_parent_desc">Track growth over time</string>
+    <string name="chart_stunting">Height-for-Age Trend</string>
+    <string name="chart_wasting">Weight-for-Height Trend</string>
+    <string name="chart_bmi">BMI-for-Age Trend</string>
+    <string name="chart_underweight">Weight-for-Age Trend</string>
+    <string name="zone_header">Growth Zones</string>
+    <string name="zone_normal_label">Green → Normal</string>
+    <string name="zone_attention_label">Yellow → Attention</string>
+    <string name="zone_risk_label">Red → Risk</string>
+    <string name="tier_header">Compare Plans</string>
+    <string name="free_tier_name">Free Tier</string>
+    <string name="free_feat_1">\u2022 Basic tracking</string>
+    <string name="free_feat_2">\u2022 Simple status</string>
+    <string name="free_feat_3">\u2022 10 recent entries</string>
+    <string name="premium_tier_name">Premium Tier</string>
+    <string name="prem_feat_1">\u2022 Full history</string>
+    <string name="prem_feat_2">\u2022 Detailed WHO analysis</string>
+    <string name="prem_feat_3">\u2022 Nutrition plans</string>
+    <string name="prem_feat_4">\u2022 Growth alerts</string>
+    <string name="prem_feat_5">\u2022 Doctor-style reports</string>
+    <string name="zone_normal">Normal Zone</string>
+    <string name="zone_moderate">Moderate Zone (Yellow)</string>
+    <string name="zone_severe">Severe Zone (Red)</string>
+    <string name="onboarding_step1">Step 1: Select your child\'s gender and enter their date of birth or age.</string>
+    <string name="onboarding_step2">Step 2: Enter height and weight. You can toggle between Metric and Imperial units.</string>
+    <string name="onboarding_step3">Step 3: Click Analyze to see Z-scores and growth status based on WHO standards.</string>
+    <string name="onboarding_how_it_works">How it Works</string>
+    <string name="onboarding_step_1_title">Set Up Profile</string>
+    <string name="onboarding_step_1_desc">Enter child\'s name, gender, and date of birth to start tracking.</string>
+    <string name="onboarding_step_2_title">Log Measurements</string>
+    <string name="onboarding_step_2_desc">Add height, weight, and age. We support both Metric and Imperial units.</string>
+    <string name="onboarding_step_3_title">Get Insights</string>
+    <string name="onboarding_step_3_desc">View Z-Scores and growth status based on official WHO standards.</string>
+    <string name="onboarding_step_4_title">Track Progress</string>
+    <string name="onboarding_step_4_desc">Save measurements to see growth history and helpful insights.</string>
+    <string name="onboarding_privacy_disclaimer_title">Privacy &amp; Disclaimer</string>
+    <string name="onboarding_privacy_title">Data Privacy</string>
+    <string name="onboarding_disclaimer_title">Medical Disclaimer</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_finish">Finish</string>
+
+    <string name="subscription_limit_header">Go Premium</string>
+    <string name="subscription_limit_benefit">You\'ve reached 10 free entries. Unlock full potential for your child\'s health.</string>
+    <string name="premium_benefits_title">Premium Benefits</string>
+    <string name="benefit_insights">Detailed growth insights</string>
+    <string name="benefit_history">Full growth history</string>
+    <string name="benefit_nutrition">Nutrition recommendations</string>
+    <string name="benefit_reports">Monthly health reports</string>
+    <string name="benefit_reminders">Smart reminders</string>
+    <string name="btn_start_trial">Start Free Trial</string>
+    <string name="btn_subscribe">Subscribe Now</string>
+    <string name="btn_maybe_later">Maybe Later</string>
+
+    <string name="stunting_title">Height-for-Age</string>
+    <string name="wasting_title">Weight-for-Height</string>
+    <string name="bmi_title">BMI-for-Age</string>
+    <string name="underweight_title">Weight-for-Age</string>
+    <string name="muac_title">MUAC (Mid-Upper Arm Circumference)</string>
+    <string name="hc_title">Head Circumference-for-Age</string>
+    <string name="health_tip_title">HEALTH &amp; VACCINATION TIP</string>
+    <!-- Infant Tips (0-12m) - Weekly/Monthly Appropriate -->
+    <string name="tip_vac_0">Birth: BCG, OPV-0, and Hepatitis B-0 are crucial within the first 24 hours.</string>
+    <string name="tip_vac_6w">6 Weeks: Time for Pentavalent-1, OPV-1, Rotavirus-1, fIPV-1, and PCV-1 vaccines.</string>
+    <string name="tip_vac_10w">10 Weeks: Pentavalent-2, OPV-2, and Rotavirus-2 vaccines are due.</string>
+    <string name="tip_vac_14w">14 Weeks: Pentavalent-3, OPV-3, Rotavirus-3, fIPV-2, and PCV-2 are required.</string>
+    <string name="tip_vac_9m">9 Months: Measles/Rubella (MR)-1, Vitamin A, and PCV-Booster are due now.</string>
+    <string name="tip_vac_12m">12 Months: Ensure all infant vaccines are completed. Vitamin A dose is due every 6 months.</string>
+    <string name="tip_vac_15m">15 Months: Measles/Rubella (MR)-2 dose is recommended.</string>
+    <string name="tip_vac_18m">18 Months: DPT Booster-1, OPV Booster, and MR-2 (if not given) are due.</string>
+    <string name="tip_vac_2y">2 Years: Vitamin A dose should be continued every 6 months up to 5 years.</string>
+    <string name="tip_vac_5y">5 Years: DPT Booster-2 is due to maintain immunity.</string>
+
+    <string name="tip_infant_1m">1 Month: Exclusive breastfeeding is best. Ensure proper latch for baby\'s comfort.</string>
+    <string name="tip_infant_3m">3 Months: Baby might start rolling. Keep a hand on them during diaper changes.</string>
+    <string name="tip_infant_6m">6 Months: Start complementary feeding (mashed solids) while continuing breastfeeding.</string>
+    <string name="tip_infant_9m">9 Months: Baby may start crawling. Baby-proof your home for safety!</string>
+    <!-- Toddler Tips (12-36m) -->
+    <string name="tip_toddler_1">Diversified diets including fruits, vegetables, and proteins support healthy physical and brain development.</string>
+    <string name="tip_toddler_2">Safe drinking water and sanitation are key to preventing diarrheal diseases that lead to wasting.</string>
+    <string name="tip_toddler_3">Responsive caregiving and a loving environment are as important as nutrition for brain development.</string>
+    <!-- Child Tips (3y+) -->
+    <string name="tip_child_1">Regular physical activity in childhood helps build strong bones and healthy cardiovascular systems.</string>
+    <string name="tip_child_2">Adequate sleep is crucial for growth, as growth hormones are primarily released during deep sleep.</string>
+    <string name="tip_child_3">Limit sugary drinks and snacks to prevent childhood obesity and dental issues.</string>
+    <!-- General Tips -->
+    <string name="tip_gen_1">Monitoring growth trends is more important than a single measurement. Keep tracking regularly!</string>
+    <string name="tip_gen_2">Handwashing with soap is one of the most effective ways to prevent infections that can hinder growth.</string>
+    <string name="tip_gen_3">Ensure regular vaccinations to protect your child from preventable diseases that can impact growth.</string>
+
+    <string name="resources_title">RESOURCES &amp; GUIDES</string>
+    <string name="res_who_title">WHO Growth Standards</string>
+    <string name="res_who_desc">Technical details on how growth is measured globally.</string>
+    <string name="res_nutrition_title">Nutrition for Development</string>
+    <string name="res_nutrition_desc">Essential vitamins and minerals for children aged 0 to 5.</string>
+    <string name="res_milestones_title">Developmental Milestones</string>
+    <string name="res_milestones_desc">Check if your child is reaching age-appropriate social and cognitive goals.</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_text">We value your privacy. This app operates entirely offline. No data entered is collected or shared. In future versions, optional cloud sync may be provided.</string>
+    <string name="medical_disclaimer_title">Medical Disclaimer</string>
+    <string name="medical_disclaimer_text">This application is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read on this application. \n\nCalculations are based on WHO Child Growth Standards.</string>
+    <string name="copyright_text">© 2026 Dr Partap Thakur, MPH</string>
+
+    <string name="z_score_format">Z-Score: %.2f</string>
+    <string name="bmi_format">BMI: %.1f</string>
+    <string name="input_error">Check age, height, and weight inputs</string>
+
+    <string name="status_normal">Normal</string>
+
+    <!-- Stunting -->
+    <string name="status_severe_stunting">Severe Stunting</string>
+    <string name="status_moderate_stunting">Moderate Stunting</string>
+    <string name="status_tall">Tall</string>
+    <string name="status_very_tall">Very Tall</string>
+
+    <!-- Wasting -->
+    <string name="status_sam">SAM (Severe Acute Malnutrition)</string>
+    <string name="status_mam">MAM (Moderate Acute Malnutrition)</string>
+
+    <!-- Underweight -->
+    <string name="status_severe_underweight">Severe Underweight</string>
+    <string name="status_moderate_underweight">Moderate Underweight</string>
+
+    <!-- Head Circumference -->
+    <string name="status_microcephaly">Microcephaly</string>
+    <string name="status_macrocephaly">Macrocephaly</string>
+
+    <!-- BMI -->
+    <string name="status_severe_thinness">Severe Thinness</string>
+    <string name="status_moderate_thinness">Moderate Thinness</string>
+    <string name="status_moderate_obese">Moderate Obesity</string>
+    <string name="status_severe_obese">Severe Obesity</string>
+    <string name="onboarding_indicator_guide_title">Indicator Usage Guide</string>
+    <string name="onboarding_indicator_guide_desc">Reference this chart to know which indicator is right for your child\'s age.</string>
+    <string name="onboarding_indicator_guide_content_desc">Guide to Anthropometric Indicators</string>
+</resources>

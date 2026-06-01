@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "739754758613",
+    "project_id": "bal-vikas-4d162",
+    "storage_bucket": "bal-vikas-4d162.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739754758613:android:84d2e6f0a8230f82b26d5c",
+        "android_client_info": {
+          "package_name": "com.pt.growthtracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDI4365T09pfwbNLCxIQdsPrbqeKTNXS9w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
