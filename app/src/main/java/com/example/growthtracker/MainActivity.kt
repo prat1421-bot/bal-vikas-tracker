@@ -36,10 +36,13 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
@@ -51,7 +54,6 @@ import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.android.billingclient.api.*
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
@@ -130,9 +132,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private var csvFileTag: String = ""
     private var labelTag: String = ""
 
-    private lateinit var billingClient: BillingClient
-    private var isSubscribed = false
-    private val subscriptionId = "premium_growth_tracker" // Replace with your actual product ID
     private lateinit var consentManager: com.pt.growthtracker.auth.ConsentManager
     private val isMobileAdsInitializeCalled = AtomicBoolean(false)
 
@@ -172,8 +171,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var tvVoiceStatus: TextView
     private lateinit var tvVoicePreview: TextView
     private lateinit var mainScrollView: ScrollView
-    private lateinit var cardSubscriptionWarning: View
-    private lateinit var tvSubscriptionWarning: TextView
     private var currentChildId: String? = null
     private var lastAnalysisInput: InputData? = null
     private var lastAnalysisResults: Map<String, ZResult>? = null
@@ -312,13 +309,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     // region Lifecycle
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         initSettings()
         firebaseAnalytics = Firebase.analytics
         setContentView(R.layout.activity_main)
 
         initViews()
+        applyEdgeToEdgeInsets()
         setupListeners()
-        setupBilling()
         handleUserRole()
 
         // --- ADMOB & UMP FLOW ---
@@ -340,6 +338,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
     // endregion
 
+    private fun applyEdgeToEdgeInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(mainScrollView) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+    }
+
     private fun initializeMobileAdsSdk() {
         if (isMobileAdsInitializeCalled.getAndSet(true)) return
         MobileAds.initialize(this) { status ->
@@ -349,7 +355,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun loadAds() {
-        if (!consentManager.canRequestAds() || isSubscribed) return
+        if (!consentManager.canRequestAds()) return
         loadBottomBannerAd()
         loadNativeAd()
     }
@@ -357,7 +363,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private fun loadBottomBannerAd() {
         val container = findViewById<FrameLayout>(R.id.adBannerContainer) ?: return
         container.post {
-            if (!consentManager.canRequestAds() || isSubscribed) return@post
+            if (!consentManager.canRequestAds()) return@post
             val widthPx = if (container.width > 0) container.width else resources.displayMetrics.widthPixels
             val adWidthDp = (widthPx / resources.displayMetrics.density).toInt().coerceAtLeast(320)
             val adSize = AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidthDp)
@@ -474,8 +480,27 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private fun checkOnboarding() {
         val shown = prefs.getBoolean("onboarding_shown_v2", false)
         if (!shown) {
-            showOnboardingDialog()
+            showMinimumLegalOnboarding()
         }
+    }
+
+    private fun showMinimumLegalOnboarding() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Privacy & Medical Disclaimer")
+            .setMessage(
+                "Privacy: Measurements entered in the app stay on this device. The app uses Google AdMob/UMP for advertising and consent where required.\n\n" +
+                    "Medical disclaimer: Bal Vikas provides WHO growth reference calculations for information and screening support only. It is not a diagnosis, treatment plan, or substitute for advice from a qualified healthcare professional.\n\n" +
+                    "By continuing, you acknowledge this privacy notice and medical disclaimer."
+            )
+            .setPositiveButton("I Agree") { _, _ ->
+                prefs.edit()
+                    .putBoolean("onboarding_shown_v2", true)
+                    .putBoolean("first_run", false)
+                    .putString("user_role", "hc_prof")
+                    .apply()
+            }
+            .setCancelable(false)
+            .show()
     }
 
     private fun showOnboardingDialog() {
@@ -613,8 +638,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         tvVoiceStatus = findViewById(R.id.tvVoiceStatus)
         tvVoicePreview = findViewById(R.id.tvVoicePreview)
         mainScrollView = findViewById(R.id.mainScrollView)
-        cardSubscriptionWarning = findViewById(R.id.cardSubscriptionWarning)
-        tvSubscriptionWarning = findViewById(R.id.tvSubscriptionWarning)
 
         cardAgeResult = findViewById(R.id.cardAgeResult)
         tvAgeResultName = findViewById(R.id.tvAgeResultName)
@@ -670,8 +693,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             true
         }
 
-        cardSubscriptionWarning.setOnClickListener { launchPurchaseFlow() }
-
         btnAnalyze.setOnClickListener { performAnalysis() }
         btnReset.setOnClickListener { resetUI() }
         btnPrintResults.setOnClickListener { showDetailedReport() }
@@ -711,20 +732,16 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             Toast.makeText(this, "Parent mode switching to Professional mode.", Toast.LENGTH_SHORT).show()
         }
 
-        if (prefs.getBoolean("first_run", true)) {
-            showOnboarding()
-        } else {
-            initProfessionalRole()
-            tvLiveAge.visibility = View.VISIBLE
-            updateLiveAge()
-        }
+        initProfessionalRole()
+        tvLiveAge.visibility = View.VISIBLE
+        updateLiveAge()
     }
 
     private fun initProfessionalRole() {
         etChildName.isEnabled = true
         dpDOB.isEnabled = true
         for (i in 0 until rgGender.childCount) rgGender.getChildAt(i).isEnabled = true
-        tilDOA.visibility = View.VISIBLE
+        tilDOA.visibility = View.GONE
         tvFavChild.visibility = View.GONE
     }
     // endregion
@@ -1041,18 +1058,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun updateMedianButtonVisibility() {
-        val metricMode = toggleUnits.checkedButtonId == R.id.btnMetric
-        val hasHeight = if (metricMode) {
-            !etHeight.text.isNullOrBlank()
-        } else {
-            !etHeightFt.text.isNullOrBlank() || !etHeightIn.text.isNullOrBlank()
-        }
-        val hasWeight = if (metricMode) {
-            !etWeight.text.isNullOrBlank()
-        } else {
-            !etWeightLb.text.isNullOrBlank()
-        }
-        btnSuggestMedian.visibility = if (hasHeight && hasWeight) View.GONE else View.VISIBLE
+        btnSuggestMedian.visibility = View.GONE
     }
 
     private fun suggestMedianValues() {
@@ -1142,21 +1148,24 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             tvStuntingZ.text = it.value
             tvStuntingStatus.text = it.status
             tvStuntingStatus.background.setTint(it.color)
-            tvStuntingRef.text = formatSDLimits(it.sdLimits, "STUNTING")
+            tvStuntingRef.text = ""
+            populateMainCutoffBar(findViewById(R.id.refBarStunting), it.sdLimits, "STUNTING")
         }
         results["wasting"]?.let {
             cardWasting.visibility = View.VISIBLE
             tvWastingZ.text = it.value
             tvWastingStatus.text = it.status
             tvWastingStatus.background.setTint(it.color)
-            tvWastingRef.text = formatSDLimits(it.sdLimits, "WASTING")
+            tvWastingRef.text = ""
+            populateMainCutoffBar(findViewById(R.id.refBarWasting), it.sdLimits, "WASTING")
         }
         results["underweight"]?.let {
             cardUnderweight.visibility = View.VISIBLE
             tvUnderweightZ.text = it.value
             tvUnderweightStatus.text = it.status
             tvUnderweightStatus.background.setTint(it.color)
-            tvUnderweightRef.text = formatSDLimits(it.sdLimits, "UNDERWEIGHT")
+            tvUnderweightRef.text = ""
+            populateMainCutoffBar(findViewById(R.id.refBarUnderweight), it.sdLimits, "UNDERWEIGHT")
         }
         results["bmi"]?.let {
             cardBMI.visibility = View.VISIBLE
@@ -1164,7 +1173,8 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             tvBMIZ.text = it.value
             tvBMIStatus.text = it.status
             tvBMIStatus.background.setTint(it.color)
-            tvBMIRef.text = formatSDLimits(it.sdLimits, "BMI")
+            tvBMIRef.text = ""
+            populateMainCutoffBar(findViewById(R.id.refBarBMI), it.sdLimits, "BMI")
         }
         results["muac"]?.let {
             cardMUAC.visibility = View.VISIBLE
@@ -1177,7 +1187,8 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             tvHCZ.text = it.value
             tvHCStatus.text = it.status
             tvHCStatus.background.setTint(it.color)
-            tvHCRef.text = formatSDLimits(it.sdLimits, "HEAD_CIRC")
+            tvHCRef.text = ""
+            populateMainCutoffBar(findViewById(R.id.refBarHC), it.sdLimits, "HEAD_CIRC")
         }
 
         showResultsPopUp(input.name, input.ageMonths, input.totalWeeks, results, "", false)
@@ -1222,6 +1233,44 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             }
         } else {
             ZResult("%.1f cm".format(value), "MUAC cutoff applies to 6-59 months", Color.GRAY)
+        }
+    }
+
+    private fun populateMainCutoffBar(container: LinearLayout, limits: List<Double>, indicator: String) {
+        container.removeAllViews()
+        if (limits.size < 7) {
+            container.visibility = View.GONE
+            return
+        }
+        container.visibility = View.VISIBLE
+        val isHeightForAge = indicator.equals("STUNTING", ignoreCase = true)
+        val isBmi = indicator.equals("BMI", ignoreCase = true)
+        val positive2Color = if (isHeightForAge) Color.parseColor("#2196F3") else Color.parseColor("#F57C00")
+        val positive3Color = if (isHeightForAge) Color.parseColor("#0D47A1") else Color.parseColor("#D32F2F")
+        val cells = mutableListOf(
+            Triple("<= -3 SD", limits[0], Color.parseColor("#D32F2F")),
+            Triple("<= -2 SD", limits[1], Color.parseColor("#F57C00")),
+            Triple("Median", limits[3], Color.parseColor("#388E3C"))
+        )
+        if (isBmi) cells.add(3, Triple("+1 SD", limits[4], Color.parseColor("#FBC02D")))
+        cells += Triple(">= +2 SD", limits[5], positive2Color)
+        cells += Triple(">= +3 SD", limits[6], positive3Color)
+
+        cells.forEach { cell ->
+            val textColor = if (cell.first == "+1 SD") Color.parseColor("#172033") else Color.WHITE
+            val tv = TextView(this).apply {
+                text = "${cell.first}\n${formatNumber(cell.second, 1)}"
+                textSize = 10f
+                setTextColor(textColor)
+                setPadding(3, 6, 3, 6)
+                gravity = android.view.Gravity.CENTER
+                setBackgroundColor(cell.third)
+                maxLines = 2
+            }
+            val params = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                setMargins(1, 0, 1, 0)
+            }
+            container.addView(tv, params)
         }
     }
 
@@ -1508,7 +1557,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private fun updateSubscriptionBanner() {
         val adBannerContainer = findViewById<FrameLayout>(R.id.adBannerContainer)
         val adContainerInline = findViewById<FrameLayout>(R.id.adContainerInline)
-        if (isSubscribed || !consentManager.canRequestAds()) {
+        if (!consentManager.canRequestAds()) {
             bannerAdView?.destroy()
             bannerAdView = null
             adBannerContainer?.removeAllViews()
@@ -1616,14 +1665,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun isParentRole(): Boolean = prefs.getString("user_role", "") == "parent"
-
-    private fun setupBilling() {
-        // preserved structure
-    }
-
-    private fun launchPurchaseFlow() {
-        // preserved structure
-    }
 
     private fun openUrl(url: String) {
         try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { }

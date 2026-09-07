@@ -25,9 +25,6 @@
 -keep class com.github.mikephil.charting.** { *; }
 -dontwarn com.github.mikephil.charting.**
 
-# Billing Library
--keep class com.android.billingclient.api.** { *; }
-
 # AdMob
 -keep class com.google.android.gms.ads.** { *; }
 

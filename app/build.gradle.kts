@@ -12,8 +12,8 @@ android {
         applicationId = "com.pt.growthtracker"
         minSdk = 24
         targetSdk = 36
-        versionCode = 220
-        versionName = "BV-2.220"
+        versionCode = 223
+        versionName = "223"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -62,9 +62,6 @@ dependencies {
 
     // JSON parsing
     implementation(libs.gson)
-
-    // Billing
-    implementation(libs.billing.ktx)
 
     // AdMob
     implementation(libs.play.services.ads)

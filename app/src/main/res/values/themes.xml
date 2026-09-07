@@ -9,8 +9,6 @@
         <item name="colorSecondary">@color/secondary</item>
         <item name="colorSecondaryVariant">@color/secondary</item>
         <item name="colorOnSecondary">@color/white</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">@color/primary</item>
         <!-- Background and surface colors -->
         <item name="android:windowBackground">@color/background</item>
     </style>

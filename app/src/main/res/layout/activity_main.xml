@@ -17,7 +17,7 @@
         <!-- Animated/Stylish Header -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="220dp">
+            android:layout_height="88dp">
 
             <View
                 android:layout_width="match_parent"
@@ -127,7 +127,8 @@
                     android:fontFamily="sans-serif-black"
                     android:textSize="28sp"
                     android:clickable="true"
-                    android:focusable="true" />
+                    android:focusable="true"
+                    android:visibility="gone" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -137,7 +138,8 @@
                     android:textSize="14sp"
                     android:letterSpacing="0.1"
                     android:textAllCaps="true"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
         </FrameLayout>
 
@@ -195,7 +197,8 @@
                     android:text="@string/assessment_details"
                     android:textColor="@color/text_main"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:visibility="gone" />
 
                 <Button
                     android:id="@+id/btnVoiceInput"
@@ -203,7 +206,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Voice fill details" />
+                    android:text="Voice fill details"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tvVoiceStatus"
@@ -212,7 +216,8 @@
                     android:layout_marginTop="6dp"
                     android:text="Speak child details such as DOB, age, weight, height, HC and MUAC."
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:visibility="gone" />
 
                 <EditText
                     android:id="@+id/tvVoicePreview"
@@ -230,7 +235,8 @@
                     android:text="Voice review box will appear here before filling values."
                     android:textColor="#172033"
                     android:textColorHint="#64748B"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    android:visibility="gone" />
 
                 <Button
                     android:id="@+id/btnApplyVoiceFields"
@@ -249,7 +255,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Suggest WHO median values" />
+                    android:text="Suggest WHO median values"
+                    android:visibility="gone" />
 
                 <!-- Child Name Input -->
                 <com.google.android.material.textfield.TextInputLayout
@@ -258,6 +265,7 @@
                     android:layout_marginTop="16dp"
                     android:hint="@string/child_name"
                     app:helperText="@string/child_name_hint"
+                    android:visibility="gone"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etChildName"
@@ -273,6 +281,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:visibility="gone"
                     app:singleSelection="true"
                     app:selectionRequired="true"
                     app:checkedButton="@+id/btnMetric">
@@ -347,7 +356,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:visibility="visible">
+                    android:visibility="gone">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -382,7 +391,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:weightSum="2">
+                    android:weightSum="2"
+                    android:visibility="gone">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="0dp"
@@ -420,6 +430,7 @@
                     android:layout_marginTop="12dp"
                     android:hint="@string/weeks"
                     app:helperText="High-precision weeks (e.g., for infants)"
+                    android:visibility="gone"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etWeeks"
@@ -691,7 +702,8 @@
                 <TextView android:id="@+id/tvBMIValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="@color/text_main" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium"/>
                 <TextView android:id="@+id/tvBMIZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_main" android:layout_marginTop="2dp" android:fontFamily="sans-serif-black"/>
                 <TextView android:id="@+id/tvBMIStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:background="@drawable/status_bg_pill" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.05" />
-                <TextView android:id="@+id/tvBMIRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp"/>
+                <TextView android:id="@+id/tvBMIRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp" android:visibility="gone"/>
+                <LinearLayout android:id="@+id/refBarBMI" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
                 <com.github.mikephil.charting.charts.LineChart
                     android:id="@+id/chartBMI"
                     android:layout_width="match_parent"
@@ -721,7 +733,8 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stunting_title" android:textSize="14sp" android:fontFamily="sans-serif-black" android:textAllCaps="true" android:letterSpacing="0.1" android:textColor="@color/primary" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvStuntingZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_main" android:layout_marginTop="4dp" android:fontFamily="sans-serif-black"/>
                 <TextView android:id="@+id/tvStuntingStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:background="@drawable/status_bg_pill" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.05" />
-                <TextView android:id="@+id/tvStuntingRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp"/>
+                <TextView android:id="@+id/tvStuntingRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp" android:visibility="gone"/>
+                <LinearLayout android:id="@+id/refBarStunting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
                 <com.github.mikephil.charting.charts.LineChart
                     android:id="@+id/chartStunting"
                     android:layout_width="match_parent"
@@ -751,7 +764,8 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wasting_title" android:textSize="14sp" android:fontFamily="sans-serif-black" android:textAllCaps="true" android:letterSpacing="0.1" android:textColor="@color/primary" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvWastingZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_main" android:layout_marginTop="4dp" android:fontFamily="sans-serif-black"/>
                 <TextView android:id="@+id/tvWastingStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:background="@drawable/status_bg_pill" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.05" />
-                <TextView android:id="@+id/tvWastingRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp"/>
+                <TextView android:id="@+id/tvWastingRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp" android:visibility="gone"/>
+                <LinearLayout android:id="@+id/refBarWasting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
                 <com.github.mikephil.charting.charts.LineChart
                     android:id="@+id/chartWasting"
                     android:layout_width="match_parent"
@@ -781,7 +795,8 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/underweight_title" android:textSize="14sp" android:fontFamily="sans-serif-black" android:textAllCaps="true" android:letterSpacing="0.1" android:textColor="@color/primary" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvUnderweightZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_main" android:layout_marginTop="4dp" android:fontFamily="sans-serif-black"/>
                 <TextView android:id="@+id/tvUnderweightStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:background="@drawable/status_bg_pill" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.05" />
-                <TextView android:id="@+id/tvUnderweightRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp"/>
+                <TextView android:id="@+id/tvUnderweightRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp" android:visibility="gone"/>
+                <LinearLayout android:id="@+id/refBarUnderweight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
                 <com.github.mikephil.charting.charts.LineChart
                     android:id="@+id/chartUnderweight"
                     android:layout_width="match_parent"
@@ -834,7 +849,8 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hc_title" android:textSize="14sp" android:fontFamily="sans-serif-black" android:textAllCaps="true" android:letterSpacing="0.1" android:textColor="@color/primary" android:textStyle="bold"/>
                 <TextView android:id="@+id/tvHCZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_main" android:layout_marginTop="4dp" android:fontFamily="sans-serif-black"/>
                 <TextView android:id="@+id/tvHCStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingHorizontal="16dp" android:paddingVertical="6dp" android:background="@drawable/status_bg_pill" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.05" />
-                <TextView android:id="@+id/tvHCRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp"/>
+                <TextView android:id="@+id/tvHCRef" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="10sp" android:textColor="@color/text_secondary" android:fontFamily="monospace" android:lineSpacingExtra="3dp" android:visibility="gone"/>
+                <LinearLayout android:id="@+id/refBarHC" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -898,13 +914,15 @@
             android:textAllCaps="true"
             android:letterSpacing="0.15"
             android:textColor="@color/text_secondary"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
             android:layout_marginTop="12dp"
+            android:visibility="gone"
             app:cardCornerRadius="24dp"
             app:cardElevation="2dp"
             app:strokeWidth="1dp"
